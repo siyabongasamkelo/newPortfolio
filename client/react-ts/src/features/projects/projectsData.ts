@@ -132,7 +132,7 @@ export const flagshipProjects: FlagshipProject[] = [
       "MongoDB",
       "Geolocation API",
     ],
-    liveUrl: "https://shift-verify.netlify.app",
+    liveUrl: "https://shiftverify.netlify.app",
     demoCredentials: {
       email: "s.sfiso@unitedtrolley.co.za",
       password: "sfisontuli-12345678",
@@ -157,7 +157,7 @@ export const preAiArchive: PreAiArchive = {
     "100% written line-by-line before ChatGPT and AI assistants existed",
   summary:
     "Explore my original portfolio site—built entirely from scratch along with my earliest full-stack MERN projects. Every component, Express route, JWT auth flow, and CSS layout was hand-written by reading docs and debugging stack traces manually.",
-  archiveUrl: "https://siyabonga-mazibuko.netlify.app",
+  archiveUrl: "https://siyabonga-mazibukoold.netlify.app",
   highlights: [
     "Zero AI Boilerplate",
     "Hand-Coded MERN Stack",
