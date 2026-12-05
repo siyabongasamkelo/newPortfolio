@@ -1,16 +1,7 @@
 import { useState } from "react";
-import {
-  ArrowUpRight,
-  Check,
-  Copy,
-  Mail,
-  MapPin,
-  MessageSquare,
-  Phone,
-} from "lucide-react";
+import { Check, Copy, Mail, MapPin, Phone } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 const CONTACT_INFO = {
   email: "siyabongasamkelociam@gmail.com",
@@ -43,7 +34,8 @@ export function ContactFooter() {
     >
       <div className="mx-auto max-w-5xl">
         {/* Main CTA Card */}
-        <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-zinc-900/90 to-zinc-900/40 p-8 sm:p-12 shadow-2xl">
+        {/* Main CTA Card */}
+        <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-zinc-900/90 to-zinc-900/40 p-5 sm:p-12 shadow-2xl">
           <div className="max-w-2xl">
             <Badge
               variant="outline"
@@ -69,14 +61,14 @@ export function ContactFooter() {
           {/* Direct Contact Actions */}
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {/* Email Box with One-Click Copy */}
-            <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-zinc-950/80 p-4">
+            <div className="min-w-0 flex flex-col justify-between gap-3 rounded-2xl border border-white/10 bg-zinc-950/80 p-4 sm:flex-row sm:items-center">
               <div className="flex items-center gap-3 min-w-0">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-400">
                   <Mail className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs font-medium text-zinc-400">Email</p>
-                  <p className="truncate text-sm font-semibold text-white">
+                  <p className="break-all text-xs font-semibold text-white sm:truncate sm:text-sm">
                     {CONTACT_INFO.email}
                   </p>
                 </div>
@@ -87,7 +79,7 @@ export function ContactFooter() {
                 variant="ghost"
                 size="sm"
                 onClick={() => handleCopy(CONTACT_INFO.email, "email")}
-                className="shrink-0 rounded-full border border-white/10 bg-white/5 px-3 text-xs text-zinc-200 hover:bg-white/10 hover:text-white"
+                className="w-fit shrink-0 rounded-full border border-white/10 bg-white/5 px-3 text-xs text-zinc-200 hover:bg-white/10 hover:text-white"
               >
                 {copiedField === "email" ? (
                   <>
@@ -104,7 +96,7 @@ export function ContactFooter() {
             </div>
 
             {/* Phone / WhatsApp Box with One-Click Copy */}
-            <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-zinc-950/80 p-4">
+            <div className="min-w-0 flex flex-col justify-between gap-3 rounded-2xl border border-white/10 bg-zinc-950/80 p-4 sm:flex-row sm:items-center">
               <div className="flex items-center gap-3 min-w-0">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-400">
                   <Phone className="h-5 w-5" />
@@ -124,7 +116,7 @@ export function ContactFooter() {
                 variant="ghost"
                 size="sm"
                 onClick={() => handleCopy("0611892231", "phone")}
-                className="shrink-0 rounded-full border border-white/10 bg-white/5 px-3 text-xs text-zinc-200 hover:bg-white/10 hover:text-white"
+                className="w-fit shrink-0 rounded-full border border-white/10 bg-white/5 px-3 text-xs text-zinc-200 hover:bg-white/10 hover:text-white"
               >
                 {copiedField === "phone" ? (
                   <>
@@ -141,68 +133,17 @@ export function ContactFooter() {
             </div>
           </div>
 
-          {/* Primary Action Buttons & Social Profiles */}
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-8">
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href={`mailto:${CONTACT_INFO.email}`}
-                className={cn(
-                  buttonVariants(),
-                  "h-12 rounded-full bg-amber-500 px-7 text-sm font-semibold text-black hover:bg-amber-400 shadow-lg",
-                )}
-              >
-                <Mail className="mr-2 h-4 w-4" />
-                Send an Email
-              </a>
-
-              <a
-                href={CONTACT_INFO.whatsappUrl}
-                target="_blank"
-                rel="noreferrer"
-                className={cn(
-                  buttonVariants({ variant: "outline" }),
-                  "h-12 rounded-full border-white/20 bg-white/5 px-6 text-sm font-semibold text-white hover:bg-white/10",
-                )}
-              >
-                <MessageSquare className="mr-2 h-4 w-4 text-amber-400" />
-                WhatsApp Me
-              </a>
+          {/* Bottom Copyright & Location Bar */}
+          <div className="mt-12 flex flex-col items-center justify-between gap-4 text-xs text-zinc-500 sm:flex-row">
+            <div className="flex items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5 text-amber-400" />
+              <span>{CONTACT_INFO.location}</span>
             </div>
-
-            <div className="flex items-center gap-4">
-              <a
-                href={CONTACT_INFO.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center text-sm font-medium text-zinc-300 transition-colors hover:text-amber-400"
-              >
-                GitHub
-                <ArrowUpRight className="ml-1 h-4 w-4" />
-              </a>
-              <span className="text-zinc-700">•</span>
-              <a
-                href={CONTACT_INFO.linkedinUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center text-sm font-medium text-zinc-300 transition-colors hover:text-amber-400"
-              >
-                LinkedIn
-                <ArrowUpRight className="ml-1 h-4 w-4" />
-              </a>
-            </div>
+            <p>
+              © {new Date().getFullYear()} Siyabonga Mazibuko · Engineered with
+              TypeScript, React, Tailwind CSS &amp; shadcn/ui
+            </p>
           </div>
-        </div>
-
-        {/* Bottom Copyright & Location Bar */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 text-xs text-zinc-500 sm:flex-row">
-          <div className="flex items-center gap-1.5">
-            <MapPin className="h-3.5 w-3.5 text-amber-400" />
-            <span>{CONTACT_INFO.location}</span>
-          </div>
-          <p>
-            © {new Date().getFullYear()} Siyabonga Mazibuko · Engineered with
-            TypeScript, React, Tailwind CSS &amp; shadcn/ui
-          </p>
         </div>
       </div>
     </footer>

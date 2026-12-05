@@ -76,25 +76,24 @@ export function FlagshipProjectCard({ project }: FlagshipProjectCardProps) {
           <TabsList className="grid w-full grid-cols-3 border border-white/10 bg-zinc-950/90 p-1">
             <TabsTrigger
               value="ux"
-              className="text-xs font-medium sm:text-sm data-[state=active]:bg-amber-500 data-[state=active]:text-black"
+              className="px-1.5 text-[11px] font-medium sm:px-3 sm:text-sm data-[state=active]:bg-amber-500 data-[state=active]:text-black"
             >
               <PenTool className="mr-1.5 hidden h-3.5 w-3.5 sm:inline" />
-              UX Decisions
+              UX
             </TabsTrigger>
-
             <TabsTrigger
               value="arch"
-              className="text-xs font-medium sm:text-sm data-[state=active]:bg-amber-500 data-[state=active]:text-black"
+              className="px-1.5 text-[11px] font-medium sm:px-3 sm:text-sm data-[state=active]:bg-amber-500 data-[state=active]:text-black"
             >
               <Layers className="mr-1.5 hidden h-3.5 w-3.5 sm:inline" />
               Architecture
             </TabsTrigger>
             <TabsTrigger
               value="stack"
-              className="text-xs font-medium sm:text-sm data-[state=active]:bg-amber-500 data-[state=active]:text-black"
+              className="px-1.5 text-[11px] font-medium sm:px-3 sm:text-sm data-[state=active]:bg-amber-500 data-[state=active]:text-black"
             >
               <Code className="mr-1.5 hidden h-3.5 w-3.5 sm:inline" />
-              Stack &amp; Access
+              Stack
             </TabsTrigger>
           </TabsList>
 

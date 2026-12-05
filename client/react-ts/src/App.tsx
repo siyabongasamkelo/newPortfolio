@@ -8,7 +8,7 @@ import { ContactFooter } from "@/features/contact/ContactFooter";
 
 export function App() {
   return (
-    <div className="min-h-screen bg-zinc-950 text-white selection:bg-amber-500/30">
+    <div className="min-h-screen w-full overflow-x-hidden bg-zinc-950 text-white selection:bg-amber-500/30">
       <Navbar />
       <main>
         <HeroSection />

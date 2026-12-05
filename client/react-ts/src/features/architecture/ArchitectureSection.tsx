@@ -93,14 +93,14 @@ export function ArchitectureSection() {
             {[stageComparison.mvp, stageComparison.scale].map((stage) => (
               <div
                 key={stage.label}
-                className="flex flex-col justify-between rounded-xl border border-white/10 bg-zinc-950/80 p-5"
+                className="min-w-0 flex flex-col justify-between rounded-xl border border-white/10 bg-zinc-950/80 p-5"
               >
-                <div>
+                <div className="min-w-0">
                   <h4 className="text-base font-bold text-white">
                     {stage.label}
                   </h4>
                   <p className="mt-1 text-xs text-zinc-400">{stage.subtitle}</p>
-                  <pre className="mt-4 overflow-x-auto rounded-lg border border-white/10 bg-black/60 p-4 font-mono text-xs leading-relaxed text-amber-300">
+                  <pre className="mt-4 w-full max-w-full overflow-x-auto rounded-lg border border-white/10 bg-black/60 p-4 font-mono text-[11px] sm:text-xs leading-relaxed text-amber-300">
                     {stage.tree}
                   </pre>
                 </div>
